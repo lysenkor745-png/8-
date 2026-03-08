@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>С 8 марта!</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial, sans-serif;
+text-align:center;
+background:#ffd9e8; /* нежно-розовый фон */
+overflow:hidden;
+padding:10px;
+}
+
+h1{
+color:#ff2e8b;
+font-size:28px;
+}
+
+#counter{
+font-size:20px;
+color:#d1006f;
+margin-bottom:15px;
+}
+
+.heart{
+position:absolute;
+font-size:40px;
+cursor:pointer;
+user-select:none;
+}
+
+#letter{
+display:none;
+background:white;
+margin:20px auto;
+padding:20px;
+border-radius:20px;
+box-shadow:0 5px 15px rgba(0,0,0,0.2);
+color:#ff2e8b;
+font-size:18px;
+max-width:90%;
+}
+
+.gallery{
+display:none;
+margin-top:20px;
+}
+
+.title2{
+color:#d1006f;
+margin-bottom:10px;
+font-size:20px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:8px;
+}
+
+.grid img{
+width:100%;
+border-radius:12px;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>Поймай 8 сердечек 💗</h1>
+<div id="counter">Поймано: 0 / 8</div>
+
+<div id="letter">
+💌 Мамочка, я тебя очень люблю и ценю!  
+Спасибо тебе за всё.  
+Я тебя очень люблю! 💖
+</div>
+
+<div class="gallery" id="gallery">
+
+<div class="title2">Вот мои любимые моменты с тобой</div>
+
+<div class="grid">
+<img src="photo1.jpg">
+<img src="photo2.jpg">
+<img src="photo3.jpg">
+</div>
+
+</div>
+
+<script>
+
+let count = 0;
+let stopped = false;
+
+let heartInterval = setInterval(()=>{
+if(!stopped){
+createHeart();
+}
+},900);
+
+function createHeart(){
+
+let heart = document.createElement("div");
+heart.className="heart";
+heart.innerHTML="💗";
+
+heart.style.left=Math.random()*window.innerWidth+"px";
+heart.style.top="-60px";
+
+document.body.appendChild(heart);
+
+let fall=setInterval(()=>{
+heart.style.top=(heart.offsetTop+4)+"px";
+
+if(heart.offsetTop>window.innerHeight){
+heart.remove();
+clearInterval(fall);
+}
+
+},20);
+
+heart.onclick=()=>{
+
+count++;
+
+document.getElementById("counter").innerText="Поймано: "+count+" / 8";
+
+heart.remove();
+clearInterval(fall);
+
+if(count>=8){
+
+stopped = true;
+
+document.getElementById("letter").style.display="block";
+document.getElementById("gallery").style.display="block";
+
+}
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
